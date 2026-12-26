@@ -1,0 +1,25 @@
+name: Build Low Tide
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: pspdev/pspdev:latest
+    steps:
+      - name: Install make
+        run: apk add --no-cache make
+
+      - uses: actions/checkout@v7
+
+      - name: Build EBOOT.PBP
+        run: make -C lowtide
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lowtide-eboot
+          path: lowtide/EBOOT.PBP
+          if-no-files-found: error
+          
